@@ -1,6 +1,5 @@
 package com.example;
 
-import junit.framework.TestCase;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -8,8 +7,10 @@ import org.mockito.junit.MockitoJUnitRunner;
 
 import java.util.List;
 
+import static org.junit.Assert.assertEquals;
+
 @RunWith(MockitoJUnitRunner.class)
-public class FelineTest extends TestCase {
+public class FelineTest {
 
     private static final List<String> EXPECTED_FOOD = List.of("Животные", "Птицы", "Рыба");
     private static final String EXPECTED_FAMILY = "Кошачьи";

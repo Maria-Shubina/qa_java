@@ -1,6 +1,5 @@
 package com.example;
 
-import junit.framework.TestCase;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -9,17 +8,18 @@ import org.mockito.junit.MockitoJUnitRunner;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.junit.Assert.*;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.*;
 
 @RunWith(MockitoJUnitRunner.class)
-public class LionTest extends TestCase {
+public class LionTest {
 
     private static final String EXPECTED_EXCEPTION = "Используйте допустимые значения пола животного - самей или самка";
     private static final String UNSUPPORTED_SEX = "Unsupported";
     private static final String MALE = "Самец";
     private static final String FEMALE = "Самка";
+    private static final int ONE_KITTENS = 1;
 
     private Lion lion;
 
@@ -33,8 +33,9 @@ public class LionTest extends TestCase {
 
     @Test
     public void testGetKittens() {
-        lion.getKittens();
-        verify(feline, times(1)).getKittens();
+        when(feline.getKittens()).thenReturn(ONE_KITTENS);
+        int kittens = lion.getKittens();
+        assertEquals(ONE_KITTENS, kittens);
     }
 
     @Test
